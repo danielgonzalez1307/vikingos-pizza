@@ -1,0 +1,105 @@
+
+/* HU-01: Presentación del Combo Familiar */
+
+#tarjetaComboFamiliar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+#tarjetaComboFamiliar h3 {
+  color: #171717;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 8px 0 0;
+}
+
+#tarjetaComboFamiliar > p {
+  color: #444;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#tarjetaComboFamiliar > strong {
+  color: #ff6900;
+  font-size: 22px;
+}
+
+#tarjetaComboFamiliar .combo-familiar-controles {
+  width: 100%;
+  max-width: 260px;
+  padding: 15px;
+  border: 1px solid #ffd0aa;
+  border-radius: 12px;
+  background: #fff5eb;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#tarjetaComboFamiliar .combo-familiar-controles label {
+  color: #222;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#cantidadComboFamiliar {
+  width: 110px;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background: white;
+  color: #111;
+  font-size: 18px;
+  text-align: center;
+}
+
+#tarjetaComboFamiliar .combo-familiar-controles p {
+  color: #333;
+  margin: 0;
+  font-size: 14px;
+}
+
+#totalComboFamiliar {
+  display: block;
+  color: #ff6900;
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+#agregarComboFamiliar {
+  cursor: pointer;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  max-width: 100%;
+}
+
+/* HU-01: corregir legibilidad de las promociones */
+
+.promo-main-cards .promo-card h3 {
+  color: #171717;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.promo-main-cards .promo-card > p {
+  color: #444444;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  min-height: 42px;
+}
+
+.promo-main-cards .promo-card > strong {
+  color: #f97316;
+  font-size: 22px;
+}
