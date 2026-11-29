@@ -36,33 +36,59 @@
 
     <div class="contact-form-box">
       <h3>ENVÍANOS UN MENSAJE</h3>
-      <p>Completa el formulario y te responderemos lo antes posible.</p>
+      <p>Completa el formulario, prepara tu consulta y cópiala para enviarla por uno de nuestros canales de contacto.</p>
 
-      <form>
-        <label>Nombre completo *</label>
-        <input type="text" placeholder="Ej. Juan Pérez">
+      
+<form id="formularioContacto">
+  <label for="nombre">Nombre completo *</label>
+  <input id="nombre" name="nombre" type="text"
+         placeholder="Ej. Juan Pérez"
+         minlength="3" maxlength="80" required>
 
-        <label>Correo electrónico *</label>
-        <input type="email" placeholder="Ej. juanperez@gmail.com">
+  <label for="correo">Correo electrónico *</label>
+  <input id="correo" name="correo" type="email"
+         placeholder="Ej. juanperez@gmail.com" required>
 
-        <label>Teléfono / WhatsApp *</label>
-        <input type="text" placeholder="Ej. 300 123 4567">
+  <label for="telefono">Teléfono / WhatsApp *</label>
+  <input id="telefono" name="telefono" type="tel"
+         placeholder="Ej. 300 123 4567" required>
 
-        <label>Asunto *</label>
-        <select>
-          <option>Selecciona un asunto</option>
-          <option>Pedido</option>
-          <option>Promoción</option>
-          <option>Servicio al cliente</option>
-        </select>
+  <label for="asunto">Asunto *</label>
+  <select id="asunto" name="asunto" required>
+    <option value="">Selecciona un asunto</option>
+    <option value="Pedido">Pedido</option>
+    <option value="Promoción">Promoción</option>
+    <option value="Servicio al cliente">
+      Servicio al cliente
+    </option>
+  </select>
 
-        <label>Mensaje *</label>
-        <textarea placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+  <label for="mensaje">Mensaje *</label>
+  <textarea id="mensaje" name="mensaje"
+            placeholder="Cuéntanos cómo podemos ayudarte..."
+            minlength="10" maxlength="1000" required></textarea>
 
-        <small>🔒 Tu información está protegida y solo será usada para responder tu solicitud.</small>
+  <small>
+    Este formulario prepara tu consulta.
+    No la envía automáticamente.
+  </small>
 
-        <button type="button" class="btn-send">✈ ENVIAR MENSAJE</button>
-      </form>
+  <button type="submit" class="btn-send">
+    ✈ PREPARAR MENSAJE
+  </button>
+
+  <p id="estadoContacto" role="status"
+     aria-live="polite"></p>
+
+  <textarea id="vistaMensaje" readonly
+            hidden></textarea>
+
+  <button id="copiarMensaje" type="button"
+          class="btn-send" hidden>
+    COPIAR MENSAJE
+  </button>
+</form>
+
 
       <div class="horario-box">
         <div class="icon-large">🕒</div>
@@ -142,6 +168,8 @@
   <div>🕒 <strong>HORARIO DE ATENCIÓN</strong><br>Lun - Dom: 11:00am - 11:00pm</div>
 </footer>
 
+
 <script src="js/script.js"></script>
+<script src="js/contacto.js"></script>
 </body>
 </html>
