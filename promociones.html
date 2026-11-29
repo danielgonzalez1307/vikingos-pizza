@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Promociones - Vikingos Pizza</title>
     <link rel="stylesheet" href="css/styles.css" />
+     <link rel="stylesheet" href="css/combo-familiar.css">
   </head>
   <body>
     <header class="navbar">
@@ -57,20 +58,47 @@
       </section>
 
       <section class="promo-main-cards">
-        <article class="promo-card">
+        <article class="promo-card" id="tarjetaComboFamiliar">
           <img src="img/combo familiar.png" alt="Combo familiar" />
           <h3>COMBO FAMILIAR</h3>
           <p>Pizza grande, acompañamiento y gaseosa.</p>
           <strong>$ 79.900</strong>
-          <button
-            class="btn-orange agregar-promo"
-            data-nombre="Combo familiar"
-            data-descripcion="Pizza grande, acompañamiento y gaseosa"
-            data-precio="79900"
-            data-imagen="img/combo familiar.png"
-          >
-            AGREGAR AL CARRITO
-          </button>
+          
+           
+<div class="combo-familiar-controles">
+  <label for="cantidadComboFamiliar">
+    Cantidad de combos:
+  </label>
+
+  <input
+    type="number"
+    id="cantidadComboFamiliar"
+    min="1"
+    max="20"
+    step="1"
+    value="1"
+    required
+  >
+
+  <p>
+    Total:
+    <strong id="totalComboFamiliar">$ 79.900</strong>
+  </p>
+</div>
+
+<button
+  type="button"
+  id="agregarComboFamiliar"
+  class="btn-orange"
+  data-nombre="Combo familiar"
+  data-descripcion="Pizza grande, acompañamiento y gaseosa"
+  data-precio="79900"
+  data-imagen="img/combo familiar.png"
+>
+  AGREGAR AL CARRITO
+</button>
+
+         
         </article>
 
         <article class="promo-card">
@@ -114,5 +142,6 @@
     </main>
 
     <script src="js/script.js"></script>
+    <script src="js/combo-familiar.js"></script>
   </body>
 </html>
