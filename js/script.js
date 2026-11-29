@@ -117,22 +117,41 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
-      const existente = carrito.find(p => p.nombre === nombre && p.tamano === tamano);
+const ingredientesRetirados = Array.from(
+  document.querySelectorAll(
+    ".opciones-personalizacion input[type='checkbox']:checked"
+  ),
+  input => input.value
+).sort();
 
-      if (existente) {
-        existente.cantidad += cantidadProducto;
-      } else {
-        carrito.push({
-          id: Date.now(),
-          nombre,
-          imagen,
-          tamano,
-          precio,
-          cantidad: cantidadProducto
-        });
-      }
+const observaciones =
+  document.getElementById("observacionesPizza")?.value.trim() || "";
+
+const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+const existente = carrito.find(p =>
+  p.nombre === nombre &&
+  p.tamano === tamano &&
+  JSON.stringify([...(p.ingredientesRetirados || [])].sort()) ===
+    JSON.stringify(ingredientesRetirados) &&
+  (p.observaciones || "") === observaciones
+);
+
+if (existente) {
+  existente.cantidad += cantidadProducto;
+} else {
+  carrito.push({
+    id: Date.now(),
+    nombre,
+    imagen,
+    tamano,
+    precio,
+    cantidad: cantidadProducto,
+    ingredientesRetirados,
+    observaciones
+  });
+}
 
       localStorage.setItem("carrito", JSON.stringify(carrito));
       alert("Producto agregado al carrito correctamente.");
@@ -213,6 +232,37 @@ function renderizarCarrito() {
       <div class="subtotal">${formatoPrecio(producto.precio * producto.cantidad)}</div>
       <button class="eliminar" type="button">🗑️</button>
     `;
+
+    // HU-03: mostrar personalizacion del producto
+    const detallesPersonalizacion = [];
+
+    if (
+      Array.isArray(producto.ingredientesRetirados) &&
+      producto.ingredientesRetirados.length > 0
+    ) {
+      detallesPersonalizacion.push(
+        "Sin: " + producto.ingredientesRetirados.join(", ")
+      );
+    }
+
+    if (producto.observaciones) {
+      detallesPersonalizacion.push(
+        "Indicaciones: " + producto.observaciones
+      );
+    }
+
+    if (detallesPersonalizacion.length > 0) {
+      const informacion = item.querySelector("div");
+      const detalle = document.createElement("p");
+
+      detalle.textContent = detallesPersonalizacion.join(" | ");
+     detalle.style.fontSize = "14px";
+      detalle.style.color = "#555555";
+      detalle.style.marginTop = "6px";
+      detalle.style.whiteSpace = "normal";
+
+      informacion.appendChild(detalle);
+    }
 
     const botones = item.querySelectorAll(".cantidad button");
 

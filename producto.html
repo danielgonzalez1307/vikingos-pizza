@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detalle Producto - Vikingos Pizza</title>
   <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/personalizacion.css">
 </head>
 <body>
 
@@ -75,6 +76,48 @@
         <span>🧅 Cebolla</span>
         <span>🧀 Queso Mozzarella</span>
       </div>
+
+<section class="personalizacion-producto">
+  <h3>PERSONALIZA TU PIZZA</h3>
+  <p>Indica si deseas retirar algún ingrediente.</p>
+
+  <div class="opciones-personalizacion">
+    <label>
+      <input type="checkbox" value="Cebolla">
+      Sin cebolla
+    </label>
+
+    <label>
+      <input type="checkbox" value="Champiñones">
+      Sin champiñones
+    </label>
+
+    <label>
+      <input type="checkbox" value="Pimentón">
+      Sin pimentón
+    </label>
+
+    <label>
+      <input type="checkbox" value="Jamón">
+      Sin jamón
+    </label>
+
+    <label>
+      <input type="checkbox" value="Pepperoni">
+      Sin pepperoni
+    </label>
+  </div>
+
+  <label for="observacionesPizza">
+    Indicaciones especiales (opcional)
+  </label>
+
+  <textarea
+    id="observacionesPizza"
+    maxlength="200"
+    placeholder="Ej. Cortar en ocho porciones"
+  ></textarea>
+</section>
 
       <div class="producto-compra">
 
