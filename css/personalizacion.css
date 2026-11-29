@@ -1,0 +1,76 @@
+
+/* HU-03: Personalizacion de productos */
+
+.personalizacion-producto {
+  margin: 24px 0;
+  padding: 20px;
+  background: #171717;
+  border: 1px solid #ff7800;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.personalizacion-producto h3 {
+  color: #ff7800;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.personalizacion-producto > p {
+  color: #dddddd;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.opciones-personalizacion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.opciones-personalizacion label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  color: #ffffff;
+  background: #252525;
+  border: 1px solid #444444;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.opciones-personalizacion input {
+  accent-color: #ff7800;
+  width: 16px;
+  height: 16px;
+}
+
+.personalizacion-producto > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+#observacionesPizza {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  background: #252525;
+  border: 1px solid #666666;
+  border-radius: 8px;
+  color: #ffffff;
+  resize: vertical;
+}
+
+#observacionesPizza:focus {
+  outline: 2px solid #ff7800;
+}
+
+@media (max-width: 600px) {
+  .opciones-personalizacion {
+    grid-template-columns: 1fr;
+  }
+}
