@@ -217,13 +217,15 @@ function renderizarCarrito() {
     const botones = item.querySelectorAll(".cantidad button");
 
     botones[0].addEventListener("click", () => {
-      if (producto.cantidad > 1) producto.cantidad--;
-      guardarYActualizar();
+      if (producto.cantidad > 1) {
+        producto.cantidad--;
+        guardarYActualizar(carrito);
+      }
     });
 
     botones[1].addEventListener("click", () => {
       producto.cantidad++;
-      guardarYActualizar();
+      guardarYActualizar(carrito);
     });
 
     item.querySelector(".eliminar").addEventListener("click", () => {
@@ -238,8 +240,7 @@ function renderizarCarrito() {
   actualizarTotalCarrito(carrito);
 }
 
-function guardarYActualizar() {
-  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+function guardarYActualizar(carrito) {
   localStorage.setItem("carrito", JSON.stringify(carrito));
   renderizarCarrito();
 }
