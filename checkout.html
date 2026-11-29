@@ -42,50 +42,120 @@
   <section class="checkout-form">
     <h2>📍 DATOS DE ENTREGA</h2>
 
-    <form>
-      <div class="form-row">
-        <div>
-          <label>Nombre completo *</label>
-          <input type="text" placeholder="Ej. Juan Pérez">
-        </div>
-
-        <div>
-          <label>Teléfono / WhatsApp *</label>
-          <input type="text" placeholder="Ej. 300 123 4567">
-        </div>
-      </div>
-
-      <label>Dirección de entrega *</label>
-      <input type="text" placeholder="Ej. Cra 7 # 12-45, Soacha Compartir">
+    
+<form id="formularioPedido">
 
       <div class="form-row">
         <div>
-          <label>Barrio / Sector *</label>
-          <select>
-            <option>Selecciona tu barrio</option>
-            <option>Soacha Compartir</option>
-            <option>Ciudad Verde</option>
-            <option>San Mateo</option>
-          </select>
+          
+<label for="nombrePedido">Nombre completo *</label>
+<input
+  type="text"
+  id="nombrePedido"
+  name="nombre"
+  placeholder="Ej. Juan Pérez"
+  minlength="3"
+  maxlength="80"
+  autocomplete="name"
+  required
+>
+
         </div>
 
         <div>
-          <label>Punto de referencia *</label>
-          <input type="text" placeholder="Frente al parque, casa blanca...">
+          
+<label for="telefonoPedido">Teléfono / WhatsApp *</label>
+<input
+  type="tel"
+  id="telefonoPedido"
+  name="telefono"
+  placeholder="Ej. 300 123 4567"
+  maxlength="16"
+  autocomplete="tel"
+  required
+>
+
         </div>
       </div>
 
-      <label>Observaciones opcional</label>
-      <textarea placeholder="Ej. Sin cebolla, timbrar dos veces, llamar antes..."></textarea>
+      
+<label for="direccionPedido">Dirección de entrega *</label>
+<input
+  type="text"
+  id="direccionPedido"
+  name="direccion"
+  placeholder="Ej. Cra 7 # 12-45, Soacha"
+  minlength="8"
+  autocomplete="street-address"
+  required
+>
+
+
+      <div class="form-row">
+        <div>
+         
+<label for="barrioPedido">Barrio / Sector *</label>
+<select id="barrioPedido" name="barrio" required>
+  <option value="">Selecciona tu barrio</option>
+  <option value="Soacha Compartir">Soacha Compartir</option>
+  <option value="Ciudad Verde">Ciudad Verde</option>
+  <option value="San Mateo">San Mateo</option>
+</select>
+
+        </div>
+
+        <div>
+          
+<label for="referenciaPedido">Punto de referencia *</label>
+<input
+  type="text"
+  id="referenciaPedido"
+  name="referencia"
+  placeholder="Ej. Frente al parque, casa blanca"
+  minlength="5"
+  required
+>
+
+        </div>
+      </div>
+
+     
+<label for="observacionesPedido">Observaciones (opcional)</label>
+<textarea
+  id="observacionesPedido"
+  name="observaciones"
+  maxlength="500"
+  placeholder="Ej. Sin cebolla, timbrar dos veces, llamar antes..."
+></textarea>
+
 
       <h3>MÉTODO DE PAGO</h3>
 
-      <div class="payment-options">
-        <label><input type="radio" name="pago"> Efectivo</label>
-        <label><input type="radio" name="pago"> Nequi / Daviplata</label>
-        <label><input type="radio" name="pago"> Tarjeta contra entrega</label>
-        <label><input type="radio" name="pago" checked> PSE</label>
-      </div>
+      
+        
+<div class="payment-options">
+  <label>
+    <input type="radio" name="pago" value="Efectivo" required>
+    Efectivo
+  </label>
+
+  <label>
+    <input type="radio" name="pago" value="Nequi / Daviplata">
+    Nequi / Daviplata
+  </label>
+
+  <label>
+    <input type="radio" name="pago" value="Tarjeta contra entrega">
+    Tarjeta contra entrega
+  </label>
+
+  <label>
+    <input type="radio" name="pago" value="PSE">
+    PSE
+  </label>
+</div>
+
+      
 
       <div class="checkout-buttons">
         <a href="carrito.html" class="btn-outline">Regresar</a>
@@ -131,11 +201,15 @@
     <div class="price-total"><span>TOTAL A PAGAR</span><strong>$67.300</strong></div>
 
     <div class="delivery-box">
-      🛵 <strong>Domicilio en Bogotá</strong><br>
+      🛵 <strong>Entrega según dirección indicada</strong><br>
       Tiempo estimado: 30 - 45 min.
     </div>
 
-    <a href="confirmacion.html" class="btn-confirm">✅ Confirmar pedido</a>
+   
+<button type="submit" form="formularioPedido" class="btn-confirm">
+  ✅ Confirmar pedido
+</button>
+
   </aside>
 
 </main>
@@ -147,6 +221,7 @@
   <div>🕒 <strong>HORARIO DE ATENCIÓN</strong><br>Lun - Dom: 11:00am - 11:00pm</div>
 </footer>
 
-<script src="js/script.js"></script>
+
+<script src="js/checkout.js"></script>
 </body>
 </html>
