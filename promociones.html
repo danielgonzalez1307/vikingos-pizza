@@ -1,63 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Promociones - Vikingos Pizza</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promociones - Vikingos Pizza</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">
+        <img src="img/logo.png" alt="Logo Vikingos" />
+      </div>
 
-<header class="navbar">
-  <div class="logo">
-    <img src="img/logo.png" alt="Logo Vikingos">
-  </div>
+      <nav>
+        <a href="index.html">INICIO</a>
+        <a href="menu.html">MENÚ</a>
+        <a class="active" href="promociones.html">PROMOCIONES</a>
+        <a href="nosotros.html">NOSOTROS</a>
+        <a href="contacto.html">CONTACTO</a>
+      </nav>
 
-  <nav>
-    <a href="index.html">INICIO</a>
-    <a href="menu.html">MENÚ</a>
-    <a class="active" href="promociones.html">PROMOCIONES</a>
-    <a href="nosotros.html">NOSOTROS</a>
-    <a href="contacto.html">CONTACTO</a>
-  </nav>
+      <div class="phone">
+        📞 Pídelo ahora<br /><strong>300 316 35 21</strong>
+      </div>
+      <a class="btn-orange" href="carrito.html">🛒 ORDENAR AHORA</a>
+    </header>
 
-  <div class="phone">📞 Pídelo ahora<br><strong>300 316 35 21</strong></div>
-  <a class="btn-orange" href="carrito.html">🛒 ORDENAR AHORA</a>
-</header>
+    <main class="promos-real">
+      <section class="promos-top">
+        <div class="promos-title">
+          <h1>PROMOCIONES<br /><span>VIKINGOS</span></h1>
+          <p>
+            mas sabor, mejores precios
+            <span>solo por<br />tiempo limitado!</span>
+          </p>
+        </div>
 
-<main class="promos-real">
+        <img
+          class="promo-hero-real"
+          src="img/pizza promocion.png"
+          alt="Pizza promoción"
+        />
+      </section>
 
-  <section class="promos-top">
-    <div class="promos-title">
-      <h1>PROMOCIONES<br><span>VIKINGOS</span></h1>
-      <p>mas sabor, mejores precios <span>solo por<br>tiempo limitado!</span></p>
-    </div>
+      <section class="promo-count-real">
+        <div class="count-text">
+          ⏰ <strong>¡APROVECHA NUESTRAS OFERTAS!</strong><br /><small
+            >Estas promociones terminan en:</small
+          >
+        </div>
+        <div><strong>02</strong><br /><small>DÍAS</small></div>
+        <div><strong>13</strong><br /><small>HORAS</small></div>
+        <div><strong>45</strong><br /><small>MINUTOS</small></div>
+        <div><strong>30</strong><br /><small>SEGUNDOS</small></div>
+        <a href="carrito.html">ORDENAR AHORA ➜</a>
+      </section>
 
-    <img class="promo-hero-real" src="img/pizza promocion.png" alt="Pizza promoción">
-  </section>
+      <section class="promo-main-cards">
+        <article class="promo-card">
+          <img src="img/combo familiar.png" alt="Combo familiar" />
+          <h3>COMBO FAMILIAR</h3>
+          <p>Pizza grande, acompañamiento y gaseosa.</p>
+          <strong>$ 79.900</strong>
+          <button
+            class="btn-orange agregar-promo"
+            data-nombre="Combo familiar"
+            data-descripcion="Pizza grande, acompañamiento y gaseosa"
+            data-precio="79900"
+            data-imagen="img/combo familiar.png"
+          >
+            AGREGAR AL CARRITO
+          </button>
+        </article>
 
-  <section class="promo-count-real">
-    <div class="count-text">⏰ <strong>¡APROVECHA NUESTRAS OFERTAS!</strong><br><small>Estas promociones terminan en:</small></div>
-    <div><strong>02</strong><br><small>DÍAS</small></div>
-    <div><strong>13</strong><br><small>HORAS</small></div>
-    <div><strong>45</strong><br><small>MINUTOS</small></div>
-    <div><strong>30</strong><br><small>SEGUNDOS</small></div>
-    <a href="carrito.html">ORDENAR AHORA ➜</a>
-  </section>
+        <article class="promo-card">
+          <img src="img/2x1.png" alt="Promoción dos por uno" />
+          <h3>PROMOCIÓN 2X1</h3>
+          <p>Dos pizzas medianas por un precio especial.</p>
+          <strong>$ 49.900</strong>
+          <button
+            class="btn-orange agregar-promo"
+            data-nombre="Promoción 2x1"
+            data-descripcion="Dos pizzas medianas"
+            data-precio="49900"
+            data-imagen="img/2x1.png"
+          >
+            AGREGAR AL CARRITO
+          </button>
+        </article>
 
-  <section class="promo-main-cards">
-    <img src="img/combo familiar.png" alt="Combo familiar">
-    <img src="img/2x1.png" alt="Promoción 2x1">
-    <img src="img/combo hamburguesa.png" alt="Hamburguesa y bebida">
-  </section>
+        <article class="promo-card">
+          <img src="img/combo hamburguesa.png" alt="Combo hamburguesa" />
+          <h3>COMBO HAMBURGUESA</h3>
+          <p>Hamburguesa con bebida incluida.</p>
+          <strong>$ 24.900</strong>
+          <button
+            class="btn-orange agregar-promo"
+            data-nombre="Combo hamburguesa"
+            data-descripcion="Hamburguesa con bebida"
+            data-precio="24900"
+            data-imagen="img/combo hamburguesa.png"
+          >
+            AGREGAR AL CARRITO
+          </button>
+        </article>
+      </section>
 
-  <h2 class="mas-promos-real">MAS PROMOCIONES <span>PARA TI</span></h2>
+      <h2 class="mas-promos-real">MAS PROMOCIONES <span>PARA TI</span></h2>
 
-  <section class="promo-strip">
-    <img src="img/mas promociones.png" alt="Más promociones">
-  </section>
+      <section class="promo-strip">
+        <img src="img/mas promociones.png" alt="Más promociones" />
+      </section>
+    </main>
 
-</main>
-
-</body>
+    <script src="js/script.js"></script>
+  </body>
 </html>
