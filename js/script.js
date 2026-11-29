@@ -1,148 +1,161 @@
-// ==============================
-// VIKINGOS PIZZA - INTERACTIVIDAD
-// ==============================
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // ==============================
-  // PRODUCTO: cambiar cantidad
-  // ==============================
-  const contadorProducto = document.querySelector(".contador-producto");
+  // PRODUCTO: cantidad
+  const contador = document.querySelector(".contador-producto");
+  let cantidadProducto = 1;
 
-  if (contadorProducto) {
-    const botones = contadorProducto.querySelectorAll("button");
-    const numero = contadorProducto.querySelector("span");
-
-    let cantidad = 1;
+  if (contador) {
+    const botones = contador.querySelectorAll("button");
+    const numero = contador.querySelector("span");
 
     botones[0].addEventListener("click", () => {
-      if (cantidad > 1) {
-        cantidad--;
-        numero.textContent = cantidad;
-      }
+      if (cantidadProducto > 1) cantidadProducto--;
+      numero.textContent = cantidadProducto;
     });
 
     botones[1].addEventListener("click", () => {
-      cantidad++;
-      numero.textContent = cantidad;
+      cantidadProducto++;
+      numero.textContent = cantidadProducto;
     });
   }
 
-  // ==============================
-  // PRODUCTO: seleccionar tamaño
-  // ==============================
+
+  // PROMOCIONES: agregar al carrito
+  const botonesPromo = document.querySelectorAll(".agregar-promo");
+
+  botonesPromo.forEach(boton => {
+    boton.addEventListener("click", () => {
+      const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+      const nombre = boton.dataset.nombre;
+      const descripcion = boton.dataset.descripcion;
+      const precio = Number(boton.dataset.precio);
+      const imagen = boton.dataset.imagen;
+
+      const existente = carrito.find(p => p.nombre === nombre);
+
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        carrito.push({
+          id: Date.now(),
+          nombre,
+          descripcion,
+          tamano: "Promoción",
+          precio,
+          imagen,
+          cantidad: 1
+        });
+      }
+
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+
+      alert("¡Promoción agregada al carrito!");
+      window.location.href = "carrito.html";
+    });
+  });
+
+
+  // PRODUCTO: tamaños y precios
   const botonesTamano = document.querySelectorAll(".tamanos-producto button");
   const precioProducto = document.querySelector(".precio-grande");
 
   const precios = {
-    "PEQUEÑA": "$ 28.900",
-    "MEDIANA": "$ 33.900",
-    "GRANDE": "$ 39.900"
+    "PEQUEÑA": 28900,
+    "MEDIANA": 33900,
+    "GRANDE": 39900
   };
 
-  botonesTamano.forEach((boton) => {
+  botonesTamano.forEach(boton => {
     boton.addEventListener("click", () => {
-      botonesTamano.forEach((b) => b.classList.remove("activo"));
+      botonesTamano.forEach(b => b.classList.remove("activo"));
       boton.classList.add("activo");
 
-      const texto = boton.textContent.toUpperCase();
+      const tamano = boton.textContent.toUpperCase();
+      const seleccionado = Object.keys(precios).find(t => tamano.includes(t));
 
-      if (texto.includes("PEQUEÑA")) {
-        precioProducto.textContent = precios["PEQUEÑA"];
-      } else if (texto.includes("MEDIANA")) {
-        precioProducto.textContent = precios["MEDIANA"];
-      } else if (texto.includes("GRANDE")) {
-        precioProducto.textContent = precios["GRANDE"];
+      if (seleccionado && precioProducto) {
+        precioProducto.textContent = formatoPrecio(precios[seleccionado]);
       }
     });
   });
 
-  // ==============================
-  // PRODUCTO: miniaturas cambian imagen
-  // ==============================
+  // PRODUCTO: miniaturas
   const imagenPrincipal = document.querySelector(".producto-imagen-principal");
   const miniaturas = document.querySelectorAll(".miniaturas-producto img");
 
-  if (imagenPrincipal && miniaturas.length > 0) {
-    miniaturas.forEach((mini) => {
+  if (imagenPrincipal) {
+    miniaturas.forEach(mini => {
       mini.addEventListener("click", () => {
         imagenPrincipal.src = mini.src;
       });
     });
   }
 
-  // ==============================
-  // PRODUCTO: aviso al agregar carrito
-  // ==============================
+  // PRODUCTO: agregar al carrito
   const agregarCarrito = document.getElementById("agregarCarrito");
 
   if (agregarCarrito) {
-    agregarCarrito.addEventListener("click", () => {
+    agregarCarrito.addEventListener("click", evento => {
+      evento.preventDefault();
+
+      const nombre = document.querySelector(".producto-info h1")?.textContent.trim();
+      const imagen = imagenPrincipal?.getAttribute("src");
+      const tamanoBoton = document.querySelector(".tamanos-producto button.activo");
+
+      const textoTamano = tamanoBoton?.textContent.toUpperCase() || "";
+
+      const tamano = Object.keys(precios).find(t =>
+        textoTamano.includes(t)
+      );
+
+      const precio = precios[tamano];
+
+      if (!nombre || !imagen || !precio || !tamano) {
+        alert("No se pudo agregar el producto.");
+        return;
+      }
+
+      const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+      const existente = carrito.find(p => p.nombre === nombre && p.tamano === tamano);
+
+      if (existente) {
+        existente.cantidad += cantidadProducto;
+      } else {
+        carrito.push({
+          id: Date.now(),
+          nombre,
+          imagen,
+          tamano,
+          precio,
+          cantidad: cantidadProducto
+        });
+      }
+
+      localStorage.setItem("carrito", JSON.stringify(carrito));
       alert("Producto agregado al carrito correctamente.");
+      window.location.href = "carrito.html";
     });
   }
 
-  // ==============================
-  // CARRITO: sumar / restar / eliminar
-  // ==============================
-  const itemsCarrito = document.querySelectorAll(".carrito-item");
+  // CARRITO: mostrar productos guardados
+  const contenedorCarrito = document.getElementById("carritoProductos");
 
-  if (itemsCarrito.length > 0) {
-    itemsCarrito.forEach((item) => {
-      const cantidadDiv = item.querySelector(".cantidad");
-      const precioDiv = item.querySelector(".precio");
-      const subtotalDiv = item.querySelector(".subtotal");
-      const eliminar = item.querySelector(".eliminar");
-
-      let cantidad = obtenerCantidad(cantidadDiv.textContent);
-      let precio = obtenerNumero(precioDiv.textContent);
-
-      cantidadDiv.innerHTML = `
-        <button class="menos">-</button>
-        <span>${cantidad}</span>
-        <button class="mas">+</button>
-      `;
-
-      const btnMenos = cantidadDiv.querySelector(".menos");
-      const btnMas = cantidadDiv.querySelector(".mas");
-      const spanCantidad = cantidadDiv.querySelector("span");
-
-      btnMenos.addEventListener("click", () => {
-        if (cantidad > 1) {
-          cantidad--;
-          spanCantidad.textContent = cantidad;
-          subtotalDiv.textContent = formatoPrecio(precio * cantidad);
-          actualizarTotalCarrito();
-        }
-      });
-
-      btnMas.addEventListener("click", () => {
-        cantidad++;
-        spanCantidad.textContent = cantidad;
-        subtotalDiv.textContent = formatoPrecio(precio * cantidad);
-        actualizarTotalCarrito();
-      });
-
-      eliminar.addEventListener("click", () => {
-        item.remove();
-        actualizarTotalCarrito();
-      });
-    });
-
-    actualizarTotalCarrito();
+  if (contenedorCarrito) {
+    renderizarCarrito();
   }
 
-  // ==============================
-  // CHECKOUT: validación sencilla
-  // ==============================
+  // CHECKOUT: validar campos
   const btnConfirmar = document.querySelector(".checkout-container .btn-confirm");
 
   if (btnConfirmar) {
-    btnConfirmar.addEventListener("click", (e) => {
+    btnConfirmar.addEventListener("click", evento => {
       const inputs = document.querySelectorAll(".checkout-form input");
       let completo = true;
 
-      inputs.forEach((input) => {
+      inputs.forEach(input => {
         if (input.value.trim() === "") {
           completo = false;
           input.style.border = "2px solid red";
@@ -152,50 +165,101 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (!completo) {
-        e.preventDefault();
-        alert("Por favor completa los campos obligatorios antes de confirmar el pedido.");
+        evento.preventDefault();
+        alert("Por favor completa los campos obligatorios.");
       }
     });
   }
-
 });
 
-// ==============================
-// FUNCIONES AUXILIARES
-// ==============================
+// FUNCIONES DEL CARRITO
 
 function obtenerNumero(texto) {
   return Number(texto.replace(/[^0-9]/g, ""));
-}
-
-function obtenerCantidad(texto) {
-  const numero = texto.match(/\d+/);
-  return numero ? Number(numero[0]) : 1;
 }
 
 function formatoPrecio(numero) {
   return "$ " + numero.toLocaleString("es-CO");
 }
 
-function actualizarTotalCarrito() {
-  const subtotales = document.querySelectorAll(".carrito-item .subtotal");
-  let subtotal = 0;
+function renderizarCarrito() {
+  const contenedor = document.getElementById("carritoProductos");
+  if (!contenedor) return;
 
-  subtotales.forEach((item) => {
-    subtotal += obtenerNumero(item.textContent);
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  contenedor.innerHTML = "";
+
+  if (carrito.length === 0) {
+    contenedor.innerHTML = "<p>Tu carrito está vacío. ¡Agrega productos!</p>";
+  }
+
+  carrito.forEach(producto => {
+    const item = document.createElement("div");
+    item.className = "carrito-item";
+
+    item.innerHTML = `
+      <img src="${producto.imagen}" alt="${producto.nombre}">
+      <div>
+        <strong>${producto.nombre}</strong>
+        <p>${producto.descripcion || "Tamaño: " + producto.tamano}</p>
+      </div>
+      <div class="precio">${formatoPrecio(producto.precio)}</div>
+      <div class="cantidad">
+        <button class="menos" type="button">-</button>
+        <span>${producto.cantidad}</span>
+        <button class="mas" type="button">+</button>
+      </div>
+      <div class="subtotal">${formatoPrecio(producto.precio * producto.cantidad)}</div>
+      <button class="eliminar" type="button">🗑️</button>
+    `;
+
+    const botones = item.querySelectorAll(".cantidad button");
+
+    botones[0].addEventListener("click", () => {
+      if (producto.cantidad > 1) producto.cantidad--;
+      guardarYActualizar();
+    });
+
+    botones[1].addEventListener("click", () => {
+      producto.cantidad++;
+      guardarYActualizar();
+    });
+
+    item.querySelector(".eliminar").addEventListener("click", () => {
+      const actualizados = carrito.filter(p => p.id !== producto.id);
+      localStorage.setItem("carrito", JSON.stringify(actualizados));
+      renderizarCarrito();
+    });
+
+    contenedor.appendChild(item);
   });
 
-  const domicilio = 3500;
-  const descuento = 2000;
+  actualizarTotalCarrito(carrito);
+}
+
+function guardarYActualizar() {
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+  renderizarCarrito();
+}
+
+function actualizarTotalCarrito(carrito) {
+  const subtotal = carrito.reduce(
+    (total, producto) => total + producto.precio * producto.cantidad, 0
+  );
+
+  const domicilio = carrito.length > 0 ? 3500 : 0;
+  const descuento = carrito.length > 0 ? 2000 : 0;
   const total = subtotal + domicilio - descuento;
 
-  const resumenLineas = document.querySelectorAll(".carrito-resumen .price-line strong");
+  const lineas = document.querySelectorAll(".carrito-resumen .price-line strong");
   const totalResumen = document.querySelector(".carrito-resumen .price-total strong");
 
-  if (resumenLineas.length >= 3 && totalResumen) {
-    resumenLineas[0].textContent = formatoPrecio(subtotal);
-    resumenLineas[1].textContent = formatoPrecio(domicilio);
-    resumenLineas[2].textContent = "- " + formatoPrecio(descuento);
+  if (lineas.length >= 3 && totalResumen) {
+    lineas[0].textContent = formatoPrecio(subtotal);
+    lineas[1].textContent = formatoPrecio(domicilio);
+    lineas[2].textContent = "- " + formatoPrecio(descuento);
     totalResumen.textContent = formatoPrecio(total);
   }
 }

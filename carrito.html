@@ -1,134 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carrito - Vikingos Pizza</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-
-<header class="navbar">
-  <div class="logo">
-    <img src="img/logo.png" alt="Logo Vikingos">
-  </div>
-
-  <nav>
-    <a href="index.html">INICIO</a>
-    <a class="active" href="menu.html">MENÚ</a>
-    <a href="promociones.html">PROMOCIONES</a>
-    <a href="nosotros.html">NOSOTROS</a>
-    <a href="contacto.html">CONTACTO</a>
-  </nav>
-
-  <div class="phone">
-    📞 Pídelo ahora<br>
-    <strong>300 316 35 21</strong>
-  </div>
-
-  <a class="btn-orange" href="menu.html">🛒 ORDENAR AHORA</a>
-</header>
-
-<section class="page-title">
-  <h1>Tu <span>Carrito</span></h1>
-  <p>Revisa tu pedido antes de continuar</p>
-</section>
-
-<main class="carrito-page">
-
-  <section class="carrito-grid">
-
-    <div class="carrito-lista">
-
-      <div class="carrito-header">
-        <span>Pedido</span>
-        <span>Precio</span>
-        <span>Cantidad</span>
-        <span>Subtotal</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito - Vikingos Pizza</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">
+        <img src="img/logo.png" alt="Logo Vikingos" />
       </div>
 
-      <div class="carrito-item">
-        <img src="img/Hamburguesa.jpg.jpg" alt="Hamburguesa">
-        <div class="precio">$ 33.900</div>
-        <div class="cantidad">➖ 1 ➕</div>
-        <div class="subtotal">$ 33.900</div>
-        <div class="eliminar">🗑️</div>
+      <nav>
+        <a href="index.html">INICIO</a>
+        <a class="active" href="menu.html">MENÚ</a>
+        <a href="promociones.html">PROMOCIONES</a>
+        <a href="nosotros.html">NOSOTROS</a>
+        <a href="contacto.html">CONTACTO</a>
+      </nav>
+
+      <div class="phone">
+        📞 Pídelo ahora<br />
+        <strong>300 316 35 21</strong>
       </div>
 
-      <div class="carrito-item">
-        <img src="img/pizza.png" alt="Pizza">
-        <div class="precio">$ 19.900</div>
-        <div class="cantidad">➖ 1 ➕</div>
-        <div class="subtotal">$ 19.900</div>
-        <div class="eliminar">🗑️</div>
-      </div>
+      <a class="btn-orange" href="menu.html">🛒 ORDENAR AHORA</a>
+    </header>
 
-      <div class="carrito-item">
-        <img src="img/bebidas.png" alt="Bebida">
-        <div class="precio">$ 6.000</div>
-        <div class="cantidad">➖ 2 ➕</div>
-        <div class="subtotal">$ 12.000</div>
-        <div class="eliminar">🗑️</div>
-      </div>
+    <section class="page-title">
+      <h1>Tu <span>Carrito</span></h1>
+      <p>Revisa tu pedido antes de continuar</p>
+    </section>
 
-      <div class="carrito-bottom">
-        <a href="menu.html" class="btn-outline">← SEGUIR COMPRANDO</a>
+    <main class="carrito-page">
+      <section class="carrito-grid">
+        <div class="carrito-lista">
+          <div class="carrito-header">
+            <span>Pedido</span>
+            <span>Precio</span>
+            <span>Cantidad</span>
+            <span>Subtotal</span>
+          </div>
 
-        <div class="domicilio-info">
-          🛵 <strong>Domicilio en Bogotá</strong><br>
-          Puente Aranda<br>
-          Tiempo estimado: 30 - 45 min.
+          <div id="carritoProductos"></div>
+
+          <div class="carrito-bottom">
+            <a href="menu.html" class="btn-outline">← SEGUIR COMPRANDO</a>
+
+            <div class="domicilio-info">
+              🛵 <strong>Domicilio en Bogotá</strong><br />
+              Puente Aranda<br />
+              Tiempo estimado: 30 - 45 min.
+            </div>
+
+            <button class="btn-change">Cambiar Dirección</button>
+          </div>
         </div>
 
-        <button class="btn-change">Cambiar Dirección</button>
+        <aside class="carrito-resumen">
+          <h2>Resumen del pedido</h2>
+
+          <div class="price-line">
+            <span>Subtotal</span>
+            <strong>$ 65.800</strong>
+          </div>
+
+          <div class="price-line">
+            <span>Domicilio</span>
+            <strong>$ 3.500</strong>
+          </div>
+
+          <div class="price-line discount">
+            <span>Descuento</span>
+            <strong>- $2.000</strong>
+          </div>
+
+          <div class="price-total">
+            <span>Total</span>
+            <strong>$ 67.300</strong>
+          </div>
+
+          <div class="delivery-box">
+            📍 Dirección de entrega<br />
+            Bogotá, Puente Aranda, Cundinamarca
+          </div>
+
+          <a href="checkout.html" class="btn-confirm">🔥 Finalizar pedido</a>
+
+          <p class="seguro">Pago 100% seguro</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        🛵 <strong>DOMICILIOS RÁPIDOS</strong><br />llegamos hasta tu puerta
       </div>
-
-    </div>
-
-    <aside class="carrito-resumen">
-      <h2>Resumen del pedido</h2>
-
-      <div class="price-line">
-        <span>Subtotal</span>
-        <strong>$ 65.800</strong>
+      <div>
+        🥇 <strong>INGREDIENTES FRESCOS</strong><br />Calidad en cada producto
       </div>
-
-      <div class="price-line">
-        <span>Domicilio</span>
-        <strong>$ 3.500</strong>
+      <div>🛡️ <strong>PAGOS SEGUROS</strong><br />Tu compra 100% segura</div>
+      <div>
+        🕒 <strong>HORARIO DE ATENCIÓN</strong><br />Lun - Dom: 11:00am -
+        11:00pm
       </div>
+    </footer>
 
-      <div class="price-line discount">
-        <span>Descuento</span>
-        <strong>- $2.000</strong>
-      </div>
-
-      <div class="price-total">
-        <span>Total</span>
-        <strong>$ 67.300</strong>
-      </div>
-
-      <div class="delivery-box">
-        📍 Dirección de entrega<br>
-        Bogotá, Puente Aranda, Cundinamarca
-      </div>
-
-      <a href="checkout.html" class="btn-confirm">🔥 Finalizar pedido</a>
-
-      <p class="seguro">Pago 100% seguro</p>
-    </aside>
-
-  </section>
-
-</main>
-
-<footer>
-  <div>🛵 <strong>DOMICILIOS RÁPIDOS</strong><br>llegamos hasta tu puerta</div>
-  <div>🥇 <strong>INGREDIENTES FRESCOS</strong><br>Calidad en cada producto</div>
-  <div>🛡️ <strong>PAGOS SEGUROS</strong><br>Tu compra 100% segura</div>
-  <div>🕒 <strong>HORARIO DE ATENCIÓN</strong><br>Lun - Dom: 11:00am - 11:00pm</div>
-</footer>
-
-<script src="js/script.js"></script>
-</body>
+    <script src="js/script.js"></script>
+  </body>
 </html>
