@@ -50,16 +50,8 @@ productos.forEach((producto) => {
   }
 });
 
-
-    const subtotal = productos.reduce(
-      (suma, producto) =>
-        suma + Number(producto.precio) * Number(producto.cantidad),
-      0
-    );
-
-    const domicilio = productos.length ? 3500 : 0;
-    const descuento = productos.length ? 2000 : 0;
-    const total = subtotal + domicilio - descuento;
+const { subtotal, domicilio, descuento, total } =
+  window.VikingosResumen.calcularTotales(productos);
 
     const lineas = resumen.querySelectorAll(".price-line strong");
 
@@ -148,20 +140,13 @@ productos.forEach((producto) => {
       alert("Agrega al menos un producto antes de confirmar.");
       return;
     }
+const { subtotal, domicilio, descuento, total } =
+  window.VikingosResumen.calcularTotales(carrito);
 
-    const subtotal = carrito.reduce((suma, producto) => {
-      return suma +
-        Number(producto.precio) * Number(producto.cantidad);
-    }, 0);
-
-    if (!Number.isFinite(subtotal) || subtotal <= 0) {
-      alert("Los valores del carrito no son válidos.");
-      return;
-    }
-
-    const domicilio = 3500;
-    const descuento = 2000;
-    const total = subtotal + domicilio - descuento;
+if (!Number.isFinite(subtotal) || subtotal <= 0) {
+  alert("Los valores del carrito no son válidos.");
+  return;
+}
 
     // Pedido académico simulado: no realiza cobros reales.
     const pedido = {

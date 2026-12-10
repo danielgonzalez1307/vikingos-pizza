@@ -41,7 +41,28 @@ function crearElementoResumen(producto) {
   return articulo;
 }
 
+function calcularTotales(productos) {
+  const subtotal = productos.reduce(
+    (suma, producto) =>
+      suma + Number(producto.precio) * Number(producto.cantidad),
+    0
+  );
+
+  const domicilio = productos.length ? 3500 : 0;
+  const descuento = productos.length ? 2000 : 0;
+  const total = subtotal + domicilio - descuento;
+
+  return {
+    subtotal,
+    domicilio,
+    descuento,
+    total
+  };
+}
+
+
 window.VikingosResumen = Object.freeze({
   formatoCOP,
-  crearElementoResumen
+  crearElementoResumen,
+  calcularTotales
 });
