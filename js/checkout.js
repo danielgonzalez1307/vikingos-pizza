@@ -39,32 +39,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const separador = resumen.querySelector("hr");
 
-    productos.forEach((producto) => {
-      const articulo = document.createElement("div");
-      articulo.className = "summary-item";
+productos.forEach((producto) => {
+  const articulo =
+    window.VikingosResumen.crearElementoResumen(producto);
 
-      const imagen = document.createElement("img");
-      imagen.src = producto.imagen || "img/logo.png";
-      imagen.alt = producto.nombre || "Producto";
+  if (separador) {
+    separador.before(articulo);
+  } else {
+    resumen.appendChild(articulo);
+  }
+});
 
-      const detalles = document.createElement("div");
-      const nombre = document.createElement("strong");
-      nombre.textContent = producto.nombre || "Producto";
-
-      const descripcion = document.createElement("p");
-      descripcion.textContent =
-        `${producto.tamano || producto.descripcion || ""} - Cantidad: ${producto.cantidad}`;
-
-      detalles.append(nombre, descripcion);
-
-      const precio = document.createElement("span");
-      precio.textContent = formatoCOP(
-        Number(producto.precio) * Number(producto.cantidad)
-      );
-
-      articulo.append(imagen, detalles, precio);
-      separador.before(articulo);
-    });
 
     const subtotal = productos.reduce(
       (suma, producto) =>

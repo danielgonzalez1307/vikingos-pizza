@@ -81,38 +81,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const separador = resumen.querySelector("hr");
 
-    pedido.productos.forEach((producto) => {
-      const articulo = document.createElement("div");
-      articulo.className = "summary-item";
+pedido.productos.forEach((producto) => {
+  const articulo =
+    window.VikingosResumen.crearElementoResumen(producto);
 
-      const imagen = document.createElement("img");
-      imagen.src = producto.imagen || "img/logo.png";
-      imagen.alt = String(producto.nombre || "Producto");
+  if (separador) {
+    separador.before(articulo);
+  } else {
+    resumen.appendChild(articulo);
+  }
+});
 
-      const detalles = document.createElement("div");
-
-      const nombre = document.createElement("strong");
-      nombre.textContent = producto.nombre;
-
-      const descripcionProducto = document.createElement("p");
-      descripcionProducto.textContent =
-        `${producto.tamano || producto.descripcion || ""} - Cantidad: ${producto.cantidad}`;
-
-      detalles.append(nombre, descripcionProducto);
-
-      const precio = document.createElement("span");
-      precio.textContent = formatoCOP(
-        Number(producto.precio) * Number(producto.cantidad)
-      );
-
-      articulo.append(imagen, detalles, precio);
-
-      if (separador) {
-        separador.before(articulo);
-      } else {
-        resumen.appendChild(articulo);
-      }
-    });
 
     const precios = resumen.querySelectorAll(".price-line strong");
 
