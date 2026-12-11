@@ -26,36 +26,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   botonesPromo.forEach(boton => {
     boton.addEventListener("click", () => {
-      const carrito = obtenerCarrito();
-
-      const nombre = boton.dataset.nombre;
-      const descripcion = boton.dataset.descripcion;
-      const precio = Number(boton.dataset.precio);
-      const imagen = boton.dataset.imagen;
-
-      const existente = carrito.find(p => p.nombre === nombre);
-
-      if (existente) {
-        existente.cantidad++;
-      } else {
-        carrito.push({
-          id: Date.now(),
-          nombre,
-          descripcion,
-          tamano: "Promoción",
-          precio,
-          imagen,
-          cantidad: 1
-        });
-      }
-
-      guardarCarrito(carrito);
+      agregarPromocionAlCarrito({
+        nombre: boton.dataset.nombre,
+        descripcion: boton.dataset.descripcion,
+        precio: Number(boton.dataset.precio),
+        imagen: boton.dataset.imagen
+      });
 
       alert("¡Promoción agregada al carrito!");
       window.location.href = "carrito.html";
     });
   });
-
 
   // PRODUCTO: tamaños y precios
   const botonesTamano = document.querySelectorAll(".tamanos-producto button");
@@ -93,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
   // PRODUCTO: agregar al carrito
   const agregarCarrito = document.getElementById("agregarCarrito");
 
@@ -117,43 +99,26 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const ingredientesRetirados = Array.from(
+        document.querySelectorAll(
+          ".opciones-personalizacion input[type='checkbox']:checked"
+        ),
+        input => input.value
+      ).sort();
 
-const ingredientesRetirados = Array.from(
-  document.querySelectorAll(
-    ".opciones-personalizacion input[type='checkbox']:checked"
-  ),
-  input => input.value
-).sort();
+      const observaciones =
+        document.getElementById("observacionesPizza")?.value.trim() || "";
 
-const observaciones =
-  document.getElementById("observacionesPizza")?.value.trim() || "";
+      agregarProductoAlCarrito({
+        nombre,
+        imagen,
+        tamano,
+        precio,
+        cantidad: cantidadProducto,
+        ingredientesRetirados,
+        observaciones
+      });
 
-const carrito = obtenerCarrito();
-
-const existente = carrito.find(p =>
-  p.nombre === nombre &&
-  p.tamano === tamano &&
-  JSON.stringify([...(p.ingredientesRetirados || [])].sort()) ===
-    JSON.stringify(ingredientesRetirados) &&
-  (p.observaciones || "") === observaciones
-);
-
-if (existente) {
-  existente.cantidad += cantidadProducto;
-} else {
-  carrito.push({
-    id: Date.now(),
-    nombre,
-    imagen,
-    tamano,
-    precio,
-    cantidad: cantidadProducto,
-    ingredientesRetirados,
-    observaciones
-  });
-}
-
-      guardarCarrito(carrito);
       alert("Producto agregado al carrito correctamente.");
       window.location.href = "carrito.html";
     });
