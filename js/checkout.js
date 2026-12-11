@@ -1,4 +1,20 @@
 
+function normalizarTelefono(numero) {
+  return String(numero).replace(/\D/g, "");
+}
+
+function esNombreValido(nombre) {
+  return String(nombre).trim().length >= 3;
+}
+
+function esDireccionValida(direccion) {
+  return String(direccion).trim().length >= 8;
+}
+
+function esTelefonoValido(numero) {
+  return /^\d{10}$/.test(normalizarTelefono(numero));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const formulario = document.getElementById("formularioPedido");
   if (!formulario) return;
@@ -98,27 +114,30 @@ const { subtotal, domicilio, descuento, total } =
       return;
     }
 
-    if (nombre.length < 3) {
+      if (!esNombreValido(nombre)) {
+
       campoNombre.focus();
       alert("Ingresa un nombre válido.");
       return;
     }
 
-    if (direccion.length < 8) {
+if (!esDireccionValida(direccion)) {
+
       campoDireccion.focus();
       alert("Ingresa una dirección válida.");
       return;
     }
 
-    const soloNumeros = numero.replace(/\D/g, "");
+const soloNumeros = normalizarTelefono(numero);
 
-    if (!/^\d{10}$/.test(soloNumeros)) {
-      telefono.setCustomValidity(
-        "Ingresa un teléfono válido de 10 dígitos."
-      );
-      telefono.reportValidity();
-      return;
-    }
+if (!esTelefonoValido(numero)) {
+  telefono.setCustomValidity(
+    "Ingresa un teléfono válido de 10 dígitos."
+  );
+  telefono.reportValidity();
+  return;
+}
+
 
     // Recuperar los productos existentes del carrito.
     let carrito = [];
