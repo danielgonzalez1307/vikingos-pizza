@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const cantidadInput = document.getElementById("cantidadComboFamiliar");
   const totalElemento = document.getElementById("totalComboFamiliar");
@@ -8,11 +7,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const precioUnitario = Number(boton.dataset.precio);
 
-  // Límites permitidos para la compra.
   const CANTIDAD_MINIMA = 1;
   const CANTIDAD_MAXIMA = 20;
+  const TIPO_PROMOCION = "Promoción";
 
-  // Validar la cantidad seleccionada.
   function esCantidadValida(cantidad) {
     return (
       Number.isInteger(cantidad) &&
@@ -21,17 +19,14 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // Calcular el precio total.
   function calcularTotalCombo(cantidad) {
     return precioUnitario * cantidad;
   }
 
-  // Formatear valores en pesos colombianos.
   function formatoCOP(valor) {
     return "$ " + valor.toLocaleString("es-CO");
   }
 
-  // Actualizar el total mostrado al usuario.
   function actualizarTotal() {
     cantidadInput.setCustomValidity("");
 
@@ -42,10 +37,51 @@ document.addEventListener("DOMContentLoaded", () => {
       : "Selecciona de 1 a 20 combos";
   }
 
-  cantidadInput.addEventListener("input", actualizarTotal);
+  // Reutilizar la gestión de almacenamiento del carrito.
+  function leerCarritoCombo() {
+    const carrito = obtenerCarrito();
 
-  // Agregar la cantidad seleccionada al carrito.
-  boton.addEventListener("click", () => {
+    return Array.isArray(carrito) ? carrito : [];
+  }
+
+  // Construir el objeto del combo familiar.
+  function crearComboFamiliar(cantidad) {
+    return {
+      id: Date.now(),
+      nombre: boton.dataset.nombre,
+      descripcion: boton.dataset.descripcion,
+      tamano: TIPO_PROMOCION,
+      precio: precioUnitario,
+      imagen: boton.dataset.imagen,
+      cantidad
+    };
+  }
+
+  // Buscar un combo familiar existente.
+  function buscarComboExistente(carrito) {
+    return carrito.find(
+      producto =>
+        producto.nombre === boton.dataset.nombre &&
+        producto.tamano === TIPO_PROMOCION
+    );
+  }
+
+  // Incorporar el combo o actualizar su cantidad.
+  function agregarComboAlCarrito(carrito, cantidad) {
+    const existente = buscarComboExistente(carrito);
+
+    if (existente) {
+      existente.cantidad =
+        Number(existente.cantidad) + cantidad;
+    } else {
+      carrito.push(crearComboFamiliar(cantidad));
+    }
+
+    guardarCarrito(carrito);
+  }
+
+  // Gestionar la solicitud de compra.
+  function procesarCompraCombo() {
     const cantidad = Number(cantidadInput.value);
 
     if (!esCantidadValida(cantidad)) {
@@ -60,41 +96,22 @@ document.addEventListener("DOMContentLoaded", () => {
     let carrito;
 
     try {
-      const guardado = JSON.parse(
-        localStorage.getItem("carrito") || "[]"
-      );
-
-      carrito = Array.isArray(guardado) ? guardado : [];
+      carrito = leerCarritoCombo();
     } catch (error) {
       alert("No se pudo leer el carrito.");
       return;
     }
 
-    const nombre = boton.dataset.nombre;
+    agregarComboAlCarrito(carrito, cantidad);
 
-    const existente = carrito.find(
-      producto =>
-        producto.nombre === nombre &&
-        producto.tamano === "Promoción"
+    alert(
+      `${cantidad} combo(s) familiar(es) agregado(s) al carrito.`
     );
 
-    if (existente) {
-      existente.cantidad = Number(existente.cantidad) + cantidad;
-    } else {
-      carrito.push({
-        id: Date.now(),
-        nombre,
-        descripcion: boton.dataset.descripcion,
-        tamano: "Promoción",
-        precio: precioUnitario,
-        imagen: boton.dataset.imagen,
-        cantidad
-      });
-    }
-
-    localStorage.setItem("carrito", JSON.stringify(carrito));
-
-    alert(`${cantidad} combo(s) familiar(es) agregado(s) al carrito.`);
     window.location.href = "carrito.html";
-  });
+  }
+
+  // Registrar eventos de la interfaz.
+  cantidadInput.addEventListener("input", actualizarTotal);
+  boton.addEventListener("click", procesarCompraCombo);
 });
