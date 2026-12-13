@@ -1,4 +1,20 @@
 
+function normalizarTelefono(numero) {
+  return String(numero).replace(/\D/g, "");
+}
+
+function esNombreValido(nombre) {
+  return String(nombre).trim().length >= 3;
+}
+
+function esDireccionValida(direccion) {
+  return String(direccion).trim().length >= 8;
+}
+
+function esTelefonoValido(numero) {
+  return /^\d{10}$/.test(normalizarTelefono(numero));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const formulario = document.getElementById("formularioPedido");
   if (!formulario) return;
@@ -39,42 +55,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const separador = resumen.querySelector("hr");
 
-    productos.forEach((producto) => {
-      const articulo = document.createElement("div");
-      articulo.className = "summary-item";
+productos.forEach((producto) => {
+  const articulo =
+    window.VikingosResumen.crearElementoResumen(producto);
 
-      const imagen = document.createElement("img");
-      imagen.src = producto.imagen || "img/logo.png";
-      imagen.alt = producto.nombre || "Producto";
+  if (separador) {
+    separador.before(articulo);
+  } else {
+    resumen.appendChild(articulo);
+  }
+});
 
-      const detalles = document.createElement("div");
-      const nombre = document.createElement("strong");
-      nombre.textContent = producto.nombre || "Producto";
-
-      const descripcion = document.createElement("p");
-      descripcion.textContent =
-        `${producto.tamano || producto.descripcion || ""} - Cantidad: ${producto.cantidad}`;
-
-      detalles.append(nombre, descripcion);
-
-      const precio = document.createElement("span");
-      precio.textContent = formatoCOP(
-        Number(producto.precio) * Number(producto.cantidad)
-      );
-
-      articulo.append(imagen, detalles, precio);
-      separador.before(articulo);
-    });
-
-    const subtotal = productos.reduce(
-      (suma, producto) =>
-        suma + Number(producto.precio) * Number(producto.cantidad),
-      0
-    );
-
-    const domicilio = productos.length ? 3500 : 0;
-    const descuento = productos.length ? 2000 : 0;
-    const total = subtotal + domicilio - descuento;
+const { subtotal, domicilio, descuento, total } =
+  window.VikingosResumen.calcularTotales(productos);
 
     const lineas = resumen.querySelectorAll(".price-line strong");
 
@@ -121,27 +114,30 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (nombre.length < 3) {
+      if (!esNombreValido(nombre)) {
+
       campoNombre.focus();
       alert("Ingresa un nombre válido.");
       return;
     }
 
-    if (direccion.length < 8) {
+if (!esDireccionValida(direccion)) {
+
       campoDireccion.focus();
       alert("Ingresa una dirección válida.");
       return;
     }
 
-    const soloNumeros = numero.replace(/\D/g, "");
+const soloNumeros = normalizarTelefono(numero);
 
-    if (!/^\d{10}$/.test(soloNumeros)) {
-      telefono.setCustomValidity(
-        "Ingresa un teléfono válido de 10 dígitos."
-      );
-      telefono.reportValidity();
-      return;
-    }
+if (!esTelefonoValido(numero)) {
+  telefono.setCustomValidity(
+    "Ingresa un teléfono válido de 10 dígitos."
+  );
+  telefono.reportValidity();
+  return;
+}
+
 
     // Recuperar los productos existentes del carrito.
     let carrito = [];
@@ -163,20 +159,13 @@ document.addEventListener("DOMContentLoaded", () => {
       alert("Agrega al menos un producto antes de confirmar.");
       return;
     }
+const { subtotal, domicilio, descuento, total } =
+  window.VikingosResumen.calcularTotales(carrito);
 
-    const subtotal = carrito.reduce((suma, producto) => {
-      return suma +
-        Number(producto.precio) * Number(producto.cantidad);
-    }, 0);
-
-    if (!Number.isFinite(subtotal) || subtotal <= 0) {
-      alert("Los valores del carrito no son válidos.");
-      return;
-    }
-
-    const domicilio = 3500;
-    const descuento = 2000;
-    const total = subtotal + domicilio - descuento;
+if (!Number.isFinite(subtotal) || subtotal <= 0) {
+  alert("Los valores del carrito no son válidos.");
+  return;
+}
 
     // Pedido académico simulado: no realiza cobros reales.
     const pedido = {
