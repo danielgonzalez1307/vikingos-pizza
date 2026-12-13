@@ -8,30 +8,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const precioUnitario = Number(boton.dataset.precio);
 
-  const formatoCOP = (valor) =>
-    "$ " + valor.toLocaleString("es-CO");
+  // Límites permitidos para la compra.
+  const CANTIDAD_MINIMA = 1;
+  const CANTIDAD_MAXIMA = 20;
 
-  // Actualizar el precio según la cantidad elegida.
-  cantidadInput.addEventListener("input", () => {
+  // Validar la cantidad seleccionada.
+  function esCantidadValida(cantidad) {
+    return (
+      Number.isInteger(cantidad) &&
+      cantidad >= CANTIDAD_MINIMA &&
+      cantidad <= CANTIDAD_MAXIMA
+    );
+  }
+
+  // Calcular el precio total.
+  function calcularTotalCombo(cantidad) {
+    return precioUnitario * cantidad;
+  }
+
+  // Formatear valores en pesos colombianos.
+  function formatoCOP(valor) {
+    return "$ " + valor.toLocaleString("es-CO");
+  }
+
+  // Actualizar el total mostrado al usuario.
+  function actualizarTotal() {
     cantidadInput.setCustomValidity("");
 
     const cantidad = Number(cantidadInput.value);
 
-    if (Number.isInteger(cantidad) && cantidad >= 1 && cantidad <= 20) {
-      totalElemento.textContent = formatoCOP(precioUnitario * cantidad);
-    } else {
-      totalElemento.textContent = "Selecciona de 1 a 20 combos";
-    }
-  });
+    totalElemento.textContent = esCantidadValida(cantidad)
+      ? formatoCOP(calcularTotalCombo(cantidad))
+      : "Selecciona de 1 a 20 combos";
+  }
+
+  cantidadInput.addEventListener("input", actualizarTotal);
 
   // Agregar la cantidad seleccionada al carrito.
   boton.addEventListener("click", () => {
     const cantidad = Number(cantidadInput.value);
 
-    if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 20) {
+    if (!esCantidadValida(cantidad)) {
       cantidadInput.setCustomValidity(
         "Selecciona una cantidad entre 1 y 20 combos."
       );
+
       cantidadInput.reportValidity();
       return;
     }
@@ -50,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const nombre = boton.dataset.nombre;
+
     const existente = carrito.find(
       producto =>
         producto.nombre === nombre &&
